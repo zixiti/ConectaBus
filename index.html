@@ -2198,6 +2198,53 @@ html,body{background-color:#050505!important}
 }
 </style>
 
+
+<style id="cb-classic-background-flower-quality-v1">
+/* Temas clásicos: evitar fondos negros puros tanto en claro como en oscuro. */
+:root[data-skin="classic"] body{
+  background-color:#f2eff7!important;
+  background-image:
+    radial-gradient(ellipse at 12% 0%,rgba(224,202,238,.72),transparent 42%),
+    radial-gradient(ellipse at 92% 24%,rgba(255,224,210,.58),transparent 38%),
+    linear-gradient(160deg,#f5f1f8 0%,#ece8f2 55%,#e7eaf0 100%)!important;
+  background-attachment:fixed!important;
+}
+:root[data-skin="classic"][data-theme="dark"] body{
+  background-color:#211e2b!important;
+  background-image:
+    radial-gradient(ellipse at 14% 0%,rgba(76,57,101,.36),transparent 44%),
+    radial-gradient(ellipse at 92% 26%,rgba(91,58,76,.24),transparent 40%),
+    linear-gradient(160deg,#292433 0%,#211e2b 58%,#252432 100%)!important;
+}
+@media(prefers-color-scheme:dark){
+  :root[data-skin="classic"]:not([data-theme="light"]) body{
+    background-color:#211e2b!important;
+    background-image:
+      radial-gradient(ellipse at 14% 0%,rgba(76,57,101,.36),transparent 44%),
+      radial-gradient(ellipse at 92% 26%,rgba(91,58,76,.24),transparent 40%),
+      linear-gradient(160deg,#292433 0%,#211e2b 58%,#252432 100%)!important;
+  }
+}
+
+/* Fondo de flores: fotografía panorámica de mayor resolución y sin aspecto pixelado. */
+:root[data-skin="pink"] body{
+  background-image:
+    linear-gradient(180deg,rgba(255,218,231,.10),rgba(255,239,185,.08) 44%,rgba(42,65,29,.14)),
+    url("https://res.allmacwallpaper.com/get/Retina-MacBook-Pro-15-inch-wallpapers/Pink-Meadow-Sun-2880x1800/16861-8.jpg")!important;
+  background-color:#efc2d2!important;
+  background-size:cover!important;
+  background-position:center 48%!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+  image-rendering:auto;
+}
+:root[data-skin="pink"][data-theme="dark"] body{
+  background-image:
+    linear-gradient(180deg,rgba(22,18,31,.28),rgba(25,20,30,.20) 44%,rgba(10,18,12,.40)),
+    url("https://res.allmacwallpaper.com/get/Retina-MacBook-Pro-15-inch-wallpapers/Pink-Meadow-Sun-2880x1800/16861-8.jpg")!important;
+}
+</style>
+
 </head>
 <body>
 
