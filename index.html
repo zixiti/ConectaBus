@@ -2443,6 +2443,63 @@ html,body{background-color:var(--bg)!important}
 }
 </style>
 
+
+<style id="cb-pink-sunset-illustration-v1">
+/* Nueva skin Flor del Atardecer: ilustración vectorial exclusiva de la skin rosa. */
+:root[data-skin="pink"]{
+  --bg:#2a1c31;
+  --surface:rgba(45,29,46,.78);
+  --ink:#fff7ee;
+  --muted:#e9c8bd;
+  --line:rgba(255,222,204,.30);
+  --violet:#ffad82;
+  --violet-soft:rgba(255,173,130,.19);
+  --violet-ink:#351f2a;
+  --map:#302439;
+  --road:#8e697b;
+  --green:#8da77b;
+  --yellow:#ffd17d;
+  color-scheme:dark;
+  background-color:#52334f!important;
+}
+:root[data-skin="pink"] body{
+  min-height:100vh;
+  background-color:#493047!important;
+  background-image:
+    linear-gradient(180deg,rgba(51,30,53,.08) 0%,rgba(41,27,44,.02) 48%,rgba(17,31,34,.38) 100%),
+    url("./assets/flor-del-atardecer.svg")!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+/* Apaga las fotografías, el viento y los pétalos del diseño anterior. */
+:root[data-skin="pink"] body::before,
+:root[data-skin="pink"] body::after{
+  content:none!important;
+  display:none!important;
+}
+:root[data-skin="pink"] .skin-swatch-pink{
+  background:
+    radial-gradient(circle at 70% 35%,#fff2bb 0 15%,transparent 16%),
+    linear-gradient(145deg,#ff9a70 0%,#ad5d80 48%,#382943 100%)!important;
+  color:#fff8e9!important;
+}
+:root[data-skin="pink"] .hero h1,
+:root[data-skin="pink"] h2,
+:root[data-skin="pink"] .note{
+  color:#fff7ee!important;
+  text-shadow:0 2px 6px rgba(30,14,30,.55)!important;
+}
+@media(max-width:700px){
+  :root[data-skin="pink"] body{background-attachment:scroll!important}
+}
+@media(prefers-reduced-motion:reduce){
+  :root[data-skin="pink"] body::before,
+  :root[data-skin="pink"] body::after{animation:none!important}
+}
+</style>
+
 </head>
 <body>
 
@@ -3786,7 +3843,7 @@ function applyPrefs(){
   var dark=PR.theme==="dark"||(PR.theme==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
   if(PR.hc){r.style.setProperty("--muted",dark?"#dcd7ea":"#2a2633");r.style.setProperty("--line",dark?"#8d87a3":"#6f6a80")}
   else{r.style.removeProperty("--muted");r.style.removeProperty("--line")}
-  r.setAttribute("data-skin",PR.skin||"classic");var themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta){var metaSkin=PR.skin||"classic";var metaColor=metaSkin==="pink"?(dark?"#30242d":"#efc3d3"):metaSkin==="classic"?(dark?"#292433":"#f2eef8"):"#050505";themeMeta.setAttribute("content",metaColor);}r.classList.toggle("no-animations",!PR.animations);r.classList.toggle("no-shaders",!PR.shaders);r.classList.toggle("data-saver",!!PR.dataSaver);
+  r.setAttribute("data-skin",PR.skin||"classic");var themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta){var metaSkin=PR.skin||"classic";var metaColor=metaSkin==="pink"?"#55344f":metaSkin==="classic"?(dark?"#292433":"#f2eef8"):"#050505";themeMeta.setAttribute("content",metaColor);}r.classList.toggle("no-animations",!PR.animations);r.classList.toggle("no-shaders",!PR.shaders);r.classList.toggle("data-saver",!!PR.dataSaver);
 }
 /* Microanimaciones táctiles: empiezan al tocar, antes de que cambie la pantalla. */
 function playTapMotion(target){
@@ -3924,7 +3981,7 @@ function renderAjustes(){
     ["craft","▧","Mundo cúbico","Texturas de tierra, piedra y verde"],
     ["space","✦","Espacio profundo","Estrellas, nebulosas y planetas"],
     ["sky","☁","Cielo abierto","Nubes, luz y tonos celestes"],
-    ["pink","✿","Atardecer de flores","Paisaje cúbico, cielo rosado y flores"]
+    ["pink","✿","Flor del Atardecer","Una flor en la cima de la montaña al caer el sol"]
   ];
   $("aSkins").innerHTML=skins.map(function(x){return '<button type="button" class="skin-choice" data-a="skin" data-v="'+x[0]+'" aria-pressed="'+((PR.skin||"classic")===x[0])+'"><span class="skin-swatch skin-swatch-'+x[0]+'">'+x[1]+'</span><span class="skin-copy"><b>'+x[2]+'</b><small>'+x[3]+'</small></span></button>'}).join("");
   $("aBig").innerHTML=chipA("big","0","Normal",!PR.big)+chipA("big","1","Grande",!!PR.big);
@@ -4671,7 +4728,7 @@ if(!TRIP.confirmed&&PR.setupReminder!==false){setTimeout(function(){var n=docume
     if(on)root.setAttribute("data-animated-skin",key);else root.removeAttribute("data-animated-skin");
     root.classList.toggle("cb-backrooms-static",on&&!move);
     var meta=document.querySelector('meta[name="theme-color"]');
-    if(meta){var p=prefs(),dark=p.theme==="dark"||(p.theme==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches),skin=p.skin||"classic";meta.setAttribute("content",skin==="pink"?(dark?"#30242d":"#efc3d3"):skin==="classic"?(dark?"#292433":"#f2eef8"):(on?"#171308":"#050505"));}
+    if(meta){var p=prefs(),dark=p.theme==="dark"||(p.theme==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches),skin=p.skin||"classic";meta.setAttribute("content",skin==="pink"?(dark?"#4b3049":"#75445b"):skin==="classic"?(dark?"#292433":"#f2eef8"):(on?"#171308":"#050505"));}
     stopEffects();
     if(move&&isLevel0())scheduleLevel0();
     updateLevel94DayCycle();
