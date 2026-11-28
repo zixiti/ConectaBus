@@ -2395,6 +2395,49 @@ html,body{background-color:var(--bg)!important}
 :root[data-skin="pink"] .hero h1,:root[data-skin="pink"] .tile b,
 :root[data-skin="pink"] h2,:root[data-skin="pink"] .note,
 :root[data-skin="pink"] .tile small{color:#fff!important}
+
+/* Paneles de cristal: SOLO la skin Atardecer/Flores (data-skin="pink"). */
+:root[data-skin="pink"] .card,
+:root[data-skin="pink"] .tile,
+:root[data-skin="pink"] .dashboard-panel,
+:root[data-skin="pink"] .cb-home-module,
+:root[data-skin="pink"] .trip-editor,
+:root[data-skin="pink"] .acc,
+:root[data-skin="pink"] .my-selection,
+:root[data-skin="pink"] .empty-selection,
+:root[data-skin="pink"] .map-options{
+  background:rgba(20,10,25,.35)!important;
+  backdrop-filter:blur(12px)!important;
+  -webkit-backdrop-filter:blur(12px)!important;
+  border:1px solid rgba(255,255,255,.25)!important;
+  box-shadow:0 8px 32px rgba(0,0,0,.15)!important;
+}
+/* Texto claro dentro de los paneles transparentes. */
+:root[data-skin="pink"] .card *,
+:root[data-skin="pink"] .tile *,
+:root[data-skin="pink"] .dashboard-panel *,
+:root[data-skin="pink"] .cb-home-module *,
+:root[data-skin="pink"] .trip-editor *,
+:root[data-skin="pink"] .acc *,
+:root[data-skin="pink"] .my-selection *,
+:root[data-skin="pink"] .empty-selection *,
+:root[data-skin="pink"] .map-options *{
+  color:#fff!important;
+  text-shadow:0 2px 4px rgba(0,0,0,.6)!important;
+}
+/* Mantener los iconos de accesos con el rosa pastel solicitado. */
+:root[data-skin="pink"] .tile .ic{
+  background:rgba(255,255,255,.15)!important;
+  color:#ffb8d2!important;
+  border:1px solid rgba(255,255,255,.2)!important;
+}
+/* Textos secundarios más suaves, sin afectar otros temas. */
+:root[data-skin="pink"] .tile small,
+:root[data-skin="pink"] .card small,
+:root[data-skin="pink"] .note{
+  color:#e0d0d8!important;
+}
+
 @media(prefers-reduced-motion:reduce){
   :root[data-skin="pink"] body::before,:root[data-skin="pink"] body::after{animation:none!important}
 }
