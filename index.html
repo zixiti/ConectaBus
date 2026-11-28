@@ -2500,6 +2500,106 @@ html,body{background-color:var(--bg)!important}
 }
 </style>
 
+
+<style id="cb-skin-rose-pastel">
+/* ===== Tema ROSA + VERDE PASTEL ===== */
+:root[data-skin="rose"]{
+  --bg:#d9f2d0;
+  --surface:#ffffff;
+  --ink:#3a2430;
+  --muted:#7a5c6b;
+  --line:#e8c9d6;
+  --violet:#d94f8a;
+  --violet-soft:#fde3ee;
+  --violet-ink:#ffffff;
+  --danger:#c0262d;
+  --danger-soft:#fdeaea;
+  --warn:#8a5a00;
+  --warn-soft:#fff3d6;
+  --ok:#1f7a4d;
+  --map:#d9f2d0;
+  --road:#b9d8ae;
+  color-scheme:light;
+}
+:root[data-skin="rose"] body{
+  background-color:#d9f2d0;
+  background-image:
+    radial-gradient(circle at 15% 10%, #fbd7e6 0 18%, transparent 19%),
+    radial-gradient(circle at 85% 20%, #f7c8dd 0 14%, transparent 15%),
+    radial-gradient(circle at 50% 90%, #eaf7e3 0 22%, transparent 23%),
+    linear-gradient(160deg,#d9f2d0,#f6e7f0 55%,#e8f6df);
+  background-attachment:fixed;
+}
+:root[data-skin="rose"] .card,
+:root[data-skin="rose"] .tile,
+:root[data-skin="rose"] .dashboard-panel,
+:root[data-skin="rose"] .dash-action,
+:root[data-skin="rose"] .dash-trip,
+:root[data-skin="rose"] .skin-choice{
+  background:linear-gradient(145deg,#ffffff,#fff7fb);
+  border:1px solid #f0c9da;
+  box-shadow:0 6px 20px rgba(217,79,138,.10);
+  color:var(--ink);
+}
+:root[data-skin="rose"] .hero h1{
+  color:#b8336a;
+  text-shadow:0 2px 0 #fff, 0 0 18px rgba(217,79,138,.25);
+}
+:root[data-skin="rose"] .logo,
+:root[data-skin="rose"] .tile .ic,
+:root[data-skin="rose"] .cb-module-icon,
+:root[data-skin="rose"] .dash-orbit,
+:root[data-skin="rose"] .dash-action>span{
+  background:linear-gradient(145deg,#f47fb0,#d94f8a);
+  color:#fff;
+  box-shadow:0 4px 12px rgba(217,79,138,.35);
+}
+:root[data-skin="rose"] .btn:not(.ghost):not(.danger){
+  background:linear-gradient(135deg,#e8639b,#c93c78);
+  border-color:#c93c78;
+  color:#fff;
+}
+:root[data-skin="rose"] .btn.ghost{
+  color:#c93c78;
+  border-color:#e8a9c6;
+}
+:root[data-skin="rose"] .chip[aria-pressed="true"],
+:root[data-skin="rose"] .skin-choice[aria-pressed="true"]{
+  background:#d94f8a;
+  border-color:#d94f8a;
+  color:#fff;
+  box-shadow:0 0 0 2px #fbd7e6;
+}
+:root[data-skin="rose"] nav{
+  background:rgba(255,247,251,.96);
+  border-top:1px solid #f0c9da;
+  box-shadow:0 -5px 20px rgba(217,79,138,.10);
+}
+:root[data-skin="rose"] nav a[aria-current="page"]{
+  color:#c93c78;
+  background:#fde3ee;
+}
+:root[data-skin="rose"] nav a.e[aria-current="page"]{
+  color:#c0262d;
+  background:#fdeaea;
+}
+:root[data-skin="rose"] svg.map{
+  --map:#e8f6e0;
+  --road:#c3ddb9;
+  --ink:#3a2430;
+  --surface:#fff;
+  --line:#e8c9d6;
+  --muted:#7a5c6b;
+}
+.skin-swatch-rose{
+  color:#fff;
+  background:
+    radial-gradient(circle at 30% 30%, #fbd7e6 0 30%, transparent 31%),
+    linear-gradient(135deg,#d9f2d0,#f47fb0 60%,#d94f8a);
+  box-shadow:0 4px 14px rgba(217,79,138,.45);
+}
+</style>
+
 </head>
 <body>
 
@@ -3981,7 +4081,8 @@ function renderAjustes(){
     ["craft","▧","Mundo cúbico","Texturas de tierra, piedra y verde"],
     ["space","✦","Espacio profundo","Estrellas, nebulosas y planetas"],
     ["sky","☁","Cielo abierto","Nubes, luz y tonos celestes"],
-    ["pink","✿","Flor del Atardecer","Una flor en la cima de la montaña al caer el sol"]
+    ["pink","✿","Flor del Atardecer","Una flor en la cima de la montaña al caer el sol"],
+    ["rose","🌸","Rosa + Verde pastel","Verde suave y detalles rosa pastel"]
   ];
   $("aSkins").innerHTML=skins.map(function(x){return '<button type="button" class="skin-choice" data-a="skin" data-v="'+x[0]+'" aria-pressed="'+((PR.skin||"classic")===x[0])+'"><span class="skin-swatch skin-swatch-'+x[0]+'">'+x[1]+'</span><span class="skin-copy"><b>'+x[2]+'</b><small>'+x[3]+'</small></span></button>'}).join("");
   $("aBig").innerHTML=chipA("big","0","Normal",!PR.big)+chipA("big","1","Grande",!!PR.big);
