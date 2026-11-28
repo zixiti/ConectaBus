@@ -1720,27 +1720,7 @@ html,body{background-color:var(--bg)!important}
 
 
 
-<style id="cb-pink-flower-theme">
-/* Tema único añadido: atardecer rosado con paisaje cúbico y flores */
-:root[data-skin="pink"]{--bg:#f5f8e9;--surface:rgba(255,252,235,.88);--ink:#35452f;--muted:#71805f;--line:#dce7bd;--violet:#df8da9;--violet-soft:#f8dce7;--violet-ink:#493044;--map:#e5efc9;--road:#f1d88a;--green:#729b55;--yellow:#edc65e;color-scheme:light}
-:root[data-skin="pink"][data-theme="dark"]{--bg:#202b1d;--surface:rgba(37,49,32,.90);--ink:#fff5e6;--muted:#d5dcae;--line:#596d48;--violet:#f0a8bf;--violet-soft:#59423d;--violet-ink:#251d1d;--map:#35452d;--road:#a58c4f;--green:#9abd70;--yellow:#e7c45d;color-scheme:dark}
-@media(prefers-color-scheme:dark){:root[data-skin="pink"]:not([data-theme="light"]){--bg:#251923;--surface:rgba(54,35,49,.94);--ink:#fff0f5;--muted:#d5aebe;--line:#684354;--violet:#f29abb;--violet-soft:#553044;--violet-ink:#2b1722;--map:#382432;--road:#765065;color-scheme:dark}}
-:root[data-skin="pink"] .skin-swatch-pink{background:linear-gradient(135deg,#f4a8c2,#f5df91 52%,#88aa63)!important;color:#35452f}
-:root[data-skin="pink"] body{background-image:linear-gradient(180deg,rgba(255,218,231,.16),rgba(255,239,185,.10) 44%,rgba(42,65,29,.18)),url("assets/conectabus-flower-bg.webp")!important;background-color:#f4c4d4!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
-:root[data-skin="pink"] .card,:root[data-skin="pink"] .tile,:root[data-skin="pink"] .cb-intro-fold{background:rgba(255,252,235,.84)!important;border-color:rgba(205,111,150,.32)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important}
-:root[data-skin="pink"][data-theme="dark"] .card,:root[data-skin="pink"][data-theme="dark"] .tile,:root[data-skin="pink"][data-theme="dark"] .cb-intro-fold{background:rgba(48,31,44,.91)!important;border-color:rgba(239,153,187,.3)!important}
-:root[data-skin="pink"] #nav{background:rgba(255,241,246,.94)!important;border-color:#efc3d2!important}
-:root[data-skin="pink"][data-theme="dark"] #nav{background:rgba(42,27,39,.94)!important;border-color:#70465b!important}
-:root[data-skin="pink"] #cbBackroomsBackdrop,:root[data-skin="pink"] #cbAnimatedSkins{display:none!important}
-/* Backrooms: visibilidad controlada por la skin activa, no ocultar globalmente. */
-/* Backrooms: visibilidad controlada por la skin activa, no ocultar globalmente. */
-:root[data-animated-skin] body{background-color:var(--bg)!important}
-
-:root[data-skin="pink"] button,:root[data-skin="pink"] .btn,:root[data-skin="pink"] .nav-item.active{border-color:#d9e5ad!important}
-:root[data-skin="pink"] .btn-primary,:root[data-skin="pink"] button.primary{background:linear-gradient(135deg,#e9a4bd,#f0d16f)!important;color:#39452c!important}
-:root[data-skin="pink"][data-theme="dark"] .card,:root[data-skin="pink"][data-theme="dark"] .tile{background:rgba(37,49,32,.86)!important;backdrop-filter:blur(12px)}
-</style>
-  <style id="cb-backrooms-photo-overhaul">
+<style id="cb-backrooms-photo-overhaul">
 /* Fotografías y ambientes fotorrealistas para los niveles */
 :root[data-animated-skin] .card,:root[data-animated-skin] .tile,:root[data-animated-skin] .cb-intro-fold{
  background:rgba(8,9,10,.49)!important;border-color:rgba(235,229,211,.22)!important;
@@ -2226,23 +2206,6 @@ html,body{background-color:var(--bg)!important}
   }
 }
 
-/* Fondo de flores: fotografía panorámica de mayor resolución y sin aspecto pixelado. */
-:root[data-skin="pink"] body{
-  background-image:
-    linear-gradient(180deg,rgba(255,218,231,.10),rgba(255,239,185,.08) 44%,rgba(42,65,29,.14)),
-    url("https://res.allmacwallpaper.com/get/Retina-MacBook-Pro-15-inch-wallpapers/Pink-Meadow-Sun-2880x1800/16861-8.jpg")!important;
-  background-color:#efc2d2!important;
-  background-size:cover!important;
-  background-position:center 48%!important;
-  background-repeat:no-repeat!important;
-  background-attachment:fixed!important;
-  image-rendering:auto;
-}
-:root[data-skin="pink"][data-theme="dark"] body{
-  background-image:
-    linear-gradient(180deg,rgba(22,18,31,.28),rgba(25,20,30,.20) 44%,rgba(10,18,12,.40)),
-    url("https://res.allmacwallpaper.com/get/Retina-MacBook-Pro-15-inch-wallpapers/Pink-Meadow-Sun-2880x1800/16861-8.jpg")!important;
-}
 </style>
 
 
@@ -2289,217 +2252,7 @@ html,body{background-color:var(--bg)!important}
   }
 }
 
-/* Skin Atardecer de flores: fotografía panorámica en alta resolución. */
-:root[data-skin="pink"]{
-  background-color:#efc3d3!important;
-}
-:root[data-skin="pink"] body{
-  min-height:100vh;
-  background-color:#efc3d3!important;
-  background-image:
-    linear-gradient(180deg,rgba(255,218,231,.08),rgba(255,239,185,.06) 44%,rgba(22,35,16,.16)),
-    url("https://images.pexels.com/photos/32896957/pexels-photo-32896957/free-photo-of-vibrant-wildflower-meadow-at-sunset.jpeg?auto=compress&cs=tinysrgb&w=2400")!important;
-  background-size:cover!important;
-  background-position:center 54%!important;
-  background-repeat:no-repeat!important;
-  background-attachment:fixed!important;
-  image-rendering:auto;
-}
-:root[data-skin="pink"][data-theme="dark"] body{
-  background-image:
-    linear-gradient(180deg,rgba(28,22,32,.28),rgba(25,20,30,.18) 44%,rgba(10,18,12,.42)),
-    url("https://images.pexels.com/photos/32896957/pexels-photo-32896957/free-photo-of-vibrant-wildflower-meadow-at-sunset.jpeg?auto=compress&cs=tinysrgb&w=2400")!important;
-}
-@media(prefers-color-scheme:dark){
-  :root[data-skin="pink"]:not([data-theme="light"]) body{
-    background-image:
-      linear-gradient(180deg,rgba(28,22,32,.28),rgba(25,20,30,.18) 44%,rgba(10,18,12,.42)),
-      url("https://images.pexels.com/photos/32896957/pexels-photo-32896957/free-photo-of-vibrant-wildflower-meadow-at-sunset.jpeg?auto=compress&cs=tinysrgb&w=2400")!important;
-  }
-}
 </style>
-
-<style id="cb-pink-theme-background-only">
-/* Fondo fotográfico limpio: sin filtros ni capas de color sobre la imagen. */
-:root[data-skin="pink"] body,
-:root[data-skin="pink"][data-theme="dark"] body{
-  background-color:transparent!important;
-  background-image:url("assets/conectabus-flower-bg.webp")!important;
-  background-size:cover!important;
-  background-position:center center!important;
-  background-repeat:no-repeat!important;
-  background-attachment:fixed!important;
-  background-blend-mode:normal!important;
-  image-rendering:auto!important;
-}
-</style>
-
-<style id="cb-pink-sunset-wind-petals-v1">
-/* Fondo Atardecer de Flores: limitado a la skin Flores para no alterar los demás temas. */
-:root[data-skin="pink"] body{
-  position:relative;
-  background-color:#1a1015!important;
-  background-image:none!important;
-}
-:root[data-skin="pink"] body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-2;
-  pointer-events:none;
-  background-image:url("https://images.unsplash.com/photo-1490750967868-88cb44cb993c?q=80&w=2000&auto=format&fit=crop");
-  background-size:cover;
-  background-position:center bottom;
-  filter:brightness(.7) contrast(1.15) saturate(.9);
-  transform-origin:bottom center;
-  animation:vientoFlores 20s ease-in-out infinite alternate;
-}
-:root[data-skin="pink"] body::after{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M15 2 C20 8 25 15 15 28 C5 15 10 8 15 2 Z' fill='rgba(255,180,200,0.4)'/%3E%3C/svg%3E");
-  background-size:40px 40px;
-  animation:caidaPetalos 15s linear infinite;
-}
-@keyframes vientoFlores{
-  0%{transform:scale(1) translate(0,0) rotate(0deg)}
-  50%{transform:scale(1.03) translate(-1%,0) rotate(.5deg)}
-  100%{transform:scale(1.01) translate(1%,-.5%) rotate(-.5deg)}
-}
-@keyframes caidaPetalos{
-  0%{background-position:0% -100%}
-  100%{background-position:100% 100%}
-}
-/* Navegación y tarjetas: solo para la skin Atardecer de Flores. */
-:root[data-skin="pink"] nav,:root[data-skin="pink"] #nav{
-  background:linear-gradient(to top,rgba(15,10,10,.95) 0%,rgba(0,0,0,.4) 60%,transparent 100%)!important;
-  border-top:none!important;box-shadow:none!important;
-  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
-}
-:root[data-skin="pink"] nav a,:root[data-skin="pink"] #nav a{
-  color:#d0d0d0!important;background:transparent!important;
-  text-shadow:0 2px 4px rgba(0,0,0,.9)!important;
-}
-:root[data-skin="pink"] nav a[aria-current="page"],:root[data-skin="pink"] #nav a[aria-current="page"]{
-  color:#fff!important;background:transparent!important;
-  text-shadow:0 0 10px rgba(255,255,255,.7)!important;
-}
-:root[data-skin="pink"] .card,:root[data-skin="pink"] .tile,:root[data-skin="pink"] .dashboard-panel{
-  background:rgba(20,15,20,.75)!important;
-  backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;
-  border:1px solid rgba(255,255,255,.1)!important;color:#fff!important;
-}
-:root[data-skin="pink"] .hero h1,:root[data-skin="pink"] .tile b,
-:root[data-skin="pink"] h2,:root[data-skin="pink"] .note,
-:root[data-skin="pink"] .tile small{color:#fff!important}
-
-/* Paneles de cristal: SOLO la skin Atardecer/Flores (data-skin="pink"). */
-:root[data-skin="pink"] .card,
-:root[data-skin="pink"] .tile,
-:root[data-skin="pink"] .dashboard-panel,
-:root[data-skin="pink"] .cb-home-module,
-:root[data-skin="pink"] .trip-editor,
-:root[data-skin="pink"] .acc,
-:root[data-skin="pink"] .my-selection,
-:root[data-skin="pink"] .empty-selection,
-:root[data-skin="pink"] .map-options{
-  background:rgba(20,10,25,.35)!important;
-  backdrop-filter:blur(12px)!important;
-  -webkit-backdrop-filter:blur(12px)!important;
-  border:1px solid rgba(255,255,255,.25)!important;
-  box-shadow:0 8px 32px rgba(0,0,0,.15)!important;
-}
-/* Texto claro dentro de los paneles transparentes. */
-:root[data-skin="pink"] .card *,
-:root[data-skin="pink"] .tile *,
-:root[data-skin="pink"] .dashboard-panel *,
-:root[data-skin="pink"] .cb-home-module *,
-:root[data-skin="pink"] .trip-editor *,
-:root[data-skin="pink"] .acc *,
-:root[data-skin="pink"] .my-selection *,
-:root[data-skin="pink"] .empty-selection *,
-:root[data-skin="pink"] .map-options *{
-  color:#fff!important;
-  text-shadow:0 2px 4px rgba(0,0,0,.6)!important;
-}
-/* Mantener los iconos de accesos con el rosa pastel solicitado. */
-:root[data-skin="pink"] .tile .ic{
-  background:rgba(255,255,255,.15)!important;
-  color:#ffb8d2!important;
-  border:1px solid rgba(255,255,255,.2)!important;
-}
-/* Textos secundarios más suaves, sin afectar otros temas. */
-:root[data-skin="pink"] .tile small,
-:root[data-skin="pink"] .card small,
-:root[data-skin="pink"] .note{
-  color:#e0d0d8!important;
-}
-
-@media(prefers-reduced-motion:reduce){
-  :root[data-skin="pink"] body::before,:root[data-skin="pink"] body::after{animation:none!important}
-}
-</style>
-
-
-<style id="cb-pink-sunset-illustration-v1">
-/* Nueva skin Flor del Atardecer: ilustración vectorial exclusiva de la skin rosa. */
-:root[data-skin="pink"]{
-  --bg:#2a1c31;
-  --surface:rgba(45,29,46,.78);
-  --ink:#fff7ee;
-  --muted:#e9c8bd;
-  --line:rgba(255,222,204,.30);
-  --violet:#ffad82;
-  --violet-soft:rgba(255,173,130,.19);
-  --violet-ink:#351f2a;
-  --map:#302439;
-  --road:#8e697b;
-  --green:#8da77b;
-  --yellow:#ffd17d;
-  color-scheme:dark;
-  background-color:#52334f!important;
-}
-:root[data-skin="pink"] body{
-  min-height:100vh;
-  background-color:#493047!important;
-  background-image:
-    linear-gradient(180deg,rgba(51,30,53,.08) 0%,rgba(41,27,44,.02) 48%,rgba(17,31,34,.38) 100%),
-    url("./assets/flor-del-atardecer.svg")!important;
-  background-size:cover!important;
-  background-position:center center!important;
-  background-repeat:no-repeat!important;
-  background-attachment:fixed!important;
-}
-/* Apaga las fotografías, el viento y los pétalos del diseño anterior. */
-:root[data-skin="pink"] body::before,
-:root[data-skin="pink"] body::after{
-  content:none!important;
-  display:none!important;
-}
-:root[data-skin="pink"] .skin-swatch-pink{
-  background:
-    radial-gradient(circle at 70% 35%,#fff2bb 0 15%,transparent 16%),
-    linear-gradient(145deg,#ff9a70 0%,#ad5d80 48%,#382943 100%)!important;
-  color:#fff8e9!important;
-}
-:root[data-skin="pink"] .hero h1,
-:root[data-skin="pink"] h2,
-:root[data-skin="pink"] .note{
-  color:#fff7ee!important;
-  text-shadow:0 2px 6px rgba(30,14,30,.55)!important;
-}
-@media(max-width:700px){
-  :root[data-skin="pink"] body{background-attachment:scroll!important}
-}
-@media(prefers-reduced-motion:reduce){
-  :root[data-skin="pink"] body::before,
-  :root[data-skin="pink"] body::after{animation:none!important}
-}
-</style>
-
 
 <style id="cb-skin-rose-pastel">
 /* ===== Tema ROSA + VERDE PASTEL ===== */
@@ -3933,7 +3686,7 @@ var SPEED=8;
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 var PR=lsGet("cb_prefs")||{theme:"auto",big:false,hc:false,skin:"classic",animations:true,shaders:true,sound:true,vibration:true,dataSaver:false,setupReminder:true,leadMinutes:5};
-PR.skin=PR.skin||"classic";if(typeof PR.animations!=="boolean")PR.animations=true;if(typeof PR.shaders!=="boolean")PR.shaders=true;
+PR.skin=PR.skin||"classic";if(PR.skin==="pink"){PR.skin="classic";lsSet("cb_prefs",PR);}if(typeof PR.animations!=="boolean")PR.animations=true;if(typeof PR.shaders!=="boolean")PR.shaders=true;
 if(typeof PR.sound!=="boolean")PR.sound=true;if(typeof PR.vibration!=="boolean")PR.vibration=true;if(typeof PR.dataSaver!=="boolean")PR.dataSaver=false;if(typeof PR.setupReminder!=="boolean")PR.setupReminder=true;
 PR.leadMinutes=[3,5,10,15].indexOf(+PR.leadMinutes)>=0?+PR.leadMinutes:5;
 function applyPrefs(){
@@ -3943,7 +3696,7 @@ function applyPrefs(){
   var dark=PR.theme==="dark"||(PR.theme==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
   if(PR.hc){r.style.setProperty("--muted",dark?"#dcd7ea":"#2a2633");r.style.setProperty("--line",dark?"#8d87a3":"#6f6a80")}
   else{r.style.removeProperty("--muted");r.style.removeProperty("--line")}
-  r.setAttribute("data-skin",PR.skin||"classic");var themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta){var metaSkin=PR.skin||"classic";var metaColor=metaSkin==="pink"?"#55344f":metaSkin==="classic"?(dark?"#292433":"#f2eef8"):"#050505";themeMeta.setAttribute("content",metaColor);}r.classList.toggle("no-animations",!PR.animations);r.classList.toggle("no-shaders",!PR.shaders);r.classList.toggle("data-saver",!!PR.dataSaver);
+  r.setAttribute("data-skin",PR.skin||"classic");var themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta){var metaSkin=PR.skin||"classic";var metaColor=metaSkin==="classic"?(dark?"#292433":"#f2eef8"):"#050505";themeMeta.setAttribute("content",metaColor);}r.classList.toggle("no-animations",!PR.animations);r.classList.toggle("no-shaders",!PR.shaders);r.classList.toggle("data-saver",!!PR.dataSaver);
 }
 /* Microanimaciones táctiles: empiezan al tocar, antes de que cambie la pantalla. */
 function playTapMotion(target){
@@ -4081,7 +3834,6 @@ function renderAjustes(){
     ["craft","▧","Mundo cúbico","Texturas de tierra, piedra y verde"],
     ["space","✦","Espacio profundo","Estrellas, nebulosas y planetas"],
     ["sky","☁","Cielo abierto","Nubes, luz y tonos celestes"],
-    ["pink","✿","Flor del Atardecer","Una flor en la cima de la montaña al caer el sol"],
     ["rose","🌸","Rosa + Verde pastel","Verde suave y detalles rosa pastel"]
   ];
   $("aSkins").innerHTML=skins.map(function(x){return '<button type="button" class="skin-choice" data-a="skin" data-v="'+x[0]+'" aria-pressed="'+((PR.skin||"classic")===x[0])+'"><span class="skin-swatch skin-swatch-'+x[0]+'">'+x[1]+'</span><span class="skin-copy"><b>'+x[2]+'</b><small>'+x[3]+'</small></span></button>'}).join("");
