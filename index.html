@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#f2eef8">
 <meta name="color-scheme" content="dark">
 <link rel="manifest" href="./manifest.webmanifest">
 <title>ConectaBus</title>
@@ -1545,7 +1545,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--violet);outline-off
   color:#fff!important;background:transparent!important;
   text-shadow:0 0 10px rgba(255,255,255,.5)!important;box-shadow:none!important;
 }
-html,body{background-color:#050505!important}
+html,body{background-color:var(--bg)!important}
 </style>
 
 
@@ -1601,9 +1601,9 @@ html,body{background-color:#050505!important}
 
 <style id="cb-android-navigation-bar-fix">
 /* Android/PWA: intentar que la zona del sistema combine con ConectaBus */
-html,body{background-color:#050505!important}
+html,body{background-color:var(--bg)!important}
 @supports (padding: env(safe-area-inset-bottom)){
-  body{background-color:#050505!important}
+  body{background-color:var(--bg)!important}
 }
 </style>
 
@@ -2242,6 +2242,80 @@ html,body{background-color:#050505!important}
   background-image:
     linear-gradient(180deg,rgba(22,18,31,.28),rgba(25,20,30,.20) 44%,rgba(10,18,12,.40)),
     url("https://res.allmacwallpaper.com/get/Retina-MacBook-Pro-15-inch-wallpapers/Pink-Meadow-Sun-2880x1800/16861-8.jpg")!important;
+}
+</style>
+
+
+<style id="cb-final-classic-pink-background-v2">
+/* Fondo del documento: nada de negro puro en los temas clásicos. */
+:root[data-skin="classic"]{
+  background-color:#f2eef8!important;
+  color-scheme:light;
+}
+:root[data-skin="classic"] body{
+  min-height:100vh;
+  background-color:#f2eef8!important;
+  background-image:
+    radial-gradient(ellipse at 14% 0%,rgba(219,203,237,.58),transparent 43%),
+    radial-gradient(ellipse at 92% 24%,rgba(255,222,215,.48),transparent 40%),
+    linear-gradient(160deg,#f6f2fa 0%,#eeeaf5 55%,#e9edf3 100%)!important;
+  background-repeat:no-repeat!important;
+  background-size:cover!important;
+  background-attachment:fixed!important;
+}
+:root[data-skin="classic"][data-theme="dark"]{
+  background-color:#292534!important;
+  color-scheme:dark;
+}
+:root[data-skin="classic"][data-theme="dark"] body{
+  min-height:100vh;
+  background-color:#292534!important;
+  background-image:
+    radial-gradient(ellipse at 15% 0%,rgba(88,68,112,.34),transparent 46%),
+    radial-gradient(ellipse at 90% 27%,rgba(92,62,81,.22),transparent 42%),
+    linear-gradient(160deg,#302a3b 0%,#292534 58%,#2a2937 100%)!important;
+}
+@media(prefers-color-scheme:dark){
+  :root[data-skin="classic"]:not([data-theme="light"]){
+    background-color:#292534!important;
+    color-scheme:dark;
+  }
+  :root[data-skin="classic"]:not([data-theme="light"]) body{
+    background-color:#292534!important;
+    background-image:
+      radial-gradient(ellipse at 15% 0%,rgba(88,68,112,.34),transparent 46%),
+      radial-gradient(ellipse at 90% 27%,rgba(92,62,81,.22),transparent 42%),
+      linear-gradient(160deg,#302a3b 0%,#292534 58%,#2a2937 100%)!important;
+  }
+}
+
+/* Skin Atardecer de flores: fotografía panorámica en alta resolución. */
+:root[data-skin="pink"]{
+  background-color:#efc3d3!important;
+}
+:root[data-skin="pink"] body{
+  min-height:100vh;
+  background-color:#efc3d3!important;
+  background-image:
+    linear-gradient(180deg,rgba(255,218,231,.08),rgba(255,239,185,.06) 44%,rgba(22,35,16,.16)),
+    url("https://images.pexels.com/photos/32896957/pexels-photo-32896957/free-photo-of-vibrant-wildflower-meadow-at-sunset.jpeg?auto=compress&cs=tinysrgb&w=2400")!important;
+  background-size:cover!important;
+  background-position:center 54%!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+  image-rendering:auto;
+}
+:root[data-skin="pink"][data-theme="dark"] body{
+  background-image:
+    linear-gradient(180deg,rgba(28,22,32,.28),rgba(25,20,30,.18) 44%,rgba(10,18,12,.42)),
+    url("https://images.pexels.com/photos/32896957/pexels-photo-32896957/free-photo-of-vibrant-wildflower-meadow-at-sunset.jpeg?auto=compress&cs=tinysrgb&w=2400")!important;
+}
+@media(prefers-color-scheme:dark){
+  :root[data-skin="pink"]:not([data-theme="light"]) body{
+    background-image:
+      linear-gradient(180deg,rgba(28,22,32,.28),rgba(25,20,30,.18) 44%,rgba(10,18,12,.42)),
+      url("https://images.pexels.com/photos/32896957/pexels-photo-32896957/free-photo-of-vibrant-wildflower-meadow-at-sunset.jpeg?auto=compress&cs=tinysrgb&w=2400")!important;
+  }
 }
 </style>
 
@@ -3588,7 +3662,7 @@ function applyPrefs(){
   var dark=PR.theme==="dark"||(PR.theme==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
   if(PR.hc){r.style.setProperty("--muted",dark?"#dcd7ea":"#2a2633");r.style.setProperty("--line",dark?"#8d87a3":"#6f6a80")}
   else{r.style.removeProperty("--muted");r.style.removeProperty("--line")}
-  r.setAttribute("data-skin",PR.skin||"classic");var themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.setAttribute("content",PR.skin==="pink"?"#e9a9c1":"#050505");r.classList.toggle("no-animations",!PR.animations);r.classList.toggle("no-shaders",!PR.shaders);r.classList.toggle("data-saver",!!PR.dataSaver);
+  r.setAttribute("data-skin",PR.skin||"classic");var themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta){var metaSkin=PR.skin||"classic";var metaColor=metaSkin==="pink"?(dark?"#30242d":"#efc3d3"):metaSkin==="classic"?(dark?"#292433":"#f2eef8"):"#050505";themeMeta.setAttribute("content",metaColor);}r.classList.toggle("no-animations",!PR.animations);r.classList.toggle("no-shaders",!PR.shaders);r.classList.toggle("data-saver",!!PR.dataSaver);
 }
 /* Microanimaciones táctiles: empiezan al tocar, antes de que cambie la pantalla. */
 function playTapMotion(target){
@@ -4473,7 +4547,7 @@ if(!TRIP.confirmed&&PR.setupReminder!==false){setTimeout(function(){var n=docume
     if(on)root.setAttribute("data-animated-skin",key);else root.removeAttribute("data-animated-skin");
     root.classList.toggle("cb-backrooms-static",on&&!move);
     var meta=document.querySelector('meta[name="theme-color"]');
-    if(meta)meta.setAttribute("content","#050505");
+    if(meta){var p=prefs(),dark=p.theme==="dark"||(p.theme==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches),skin=p.skin||"classic";meta.setAttribute("content",skin==="pink"?(dark?"#30242d":"#efc3d3"):skin==="classic"?(dark?"#292433":"#f2eef8"):(on?"#171308":"#050505"));}
     stopEffects();
     if(move&&isLevel0())scheduleLevel0();
     updateLevel94DayCycle();
