@@ -2333,6 +2333,73 @@ html,body{background-color:var(--bg)!important}
   image-rendering:auto!important;
 }
 </style>
+
+<style id="cb-pink-sunset-wind-petals-v1">
+/* Fondo Atardecer de Flores: limitado a la skin Flores para no alterar los demás temas. */
+:root[data-skin="pink"] body{
+  position:relative;
+  background-color:#1a1015!important;
+  background-image:none!important;
+}
+:root[data-skin="pink"] body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background-image:url("https://images.unsplash.com/photo-1490750967868-88cb44cb993c?q=80&w=2000&auto=format&fit=crop");
+  background-size:cover;
+  background-position:center bottom;
+  filter:brightness(.7) contrast(1.15) saturate(.9);
+  transform-origin:bottom center;
+  animation:vientoFlores 20s ease-in-out infinite alternate;
+}
+:root[data-skin="pink"] body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M15 2 C20 8 25 15 15 28 C5 15 10 8 15 2 Z' fill='rgba(255,180,200,0.4)'/%3E%3C/svg%3E");
+  background-size:40px 40px;
+  animation:caidaPetalos 15s linear infinite;
+}
+@keyframes vientoFlores{
+  0%{transform:scale(1) translate(0,0) rotate(0deg)}
+  50%{transform:scale(1.03) translate(-1%,0) rotate(.5deg)}
+  100%{transform:scale(1.01) translate(1%,-.5%) rotate(-.5deg)}
+}
+@keyframes caidaPetalos{
+  0%{background-position:0% -100%}
+  100%{background-position:100% 100%}
+}
+/* Navegación y tarjetas: solo para la skin Atardecer de Flores. */
+:root[data-skin="pink"] nav,:root[data-skin="pink"] #nav{
+  background:linear-gradient(to top,rgba(15,10,10,.95) 0%,rgba(0,0,0,.4) 60%,transparent 100%)!important;
+  border-top:none!important;box-shadow:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+:root[data-skin="pink"] nav a,:root[data-skin="pink"] #nav a{
+  color:#d0d0d0!important;background:transparent!important;
+  text-shadow:0 2px 4px rgba(0,0,0,.9)!important;
+}
+:root[data-skin="pink"] nav a[aria-current="page"],:root[data-skin="pink"] #nav a[aria-current="page"]{
+  color:#fff!important;background:transparent!important;
+  text-shadow:0 0 10px rgba(255,255,255,.7)!important;
+}
+:root[data-skin="pink"] .card,:root[data-skin="pink"] .tile,:root[data-skin="pink"] .dashboard-panel{
+  background:rgba(20,15,20,.75)!important;
+  backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;
+  border:1px solid rgba(255,255,255,.1)!important;color:#fff!important;
+}
+:root[data-skin="pink"] .hero h1,:root[data-skin="pink"] .tile b,
+:root[data-skin="pink"] h2,:root[data-skin="pink"] .note,
+:root[data-skin="pink"] .tile small{color:#fff!important}
+@media(prefers-reduced-motion:reduce){
+  :root[data-skin="pink"] body::before,:root[data-skin="pink"] body::after{animation:none!important}
+}
+</style>
+
 </head>
 <body>
 
