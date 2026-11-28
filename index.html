@@ -2320,14 +2320,17 @@ html,body{background-color:var(--bg)!important}
 </style>
 
 <style id="cb-pink-theme-background-only">
-/* Solo se agrega la imagen de fondo; se conservan intactas las variables y colores del tema. */
+/* Fondo fotográfico limpio: sin filtros ni capas de color sobre la imagen. */
 :root[data-skin="pink"] body,
 :root[data-skin="pink"][data-theme="dark"] body{
+  background-color:transparent!important;
   background-image:url("assets/conectabus-flower-bg.webp")!important;
   background-size:cover!important;
   background-position:center center!important;
   background-repeat:no-repeat!important;
   background-attachment:fixed!important;
+  background-blend-mode:normal!important;
+  image-rendering:auto!important;
 }
 </style>
 </head>
