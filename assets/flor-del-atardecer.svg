@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 1200" role="img" aria-label="Una flor iluminada por el sol sobre la cima de una montaña al atardecer">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#44345f"/>
+      <stop offset=".35" stop-color="#9b5475"/>
+      <stop offset=".68" stop-color="#ed8c73"/>
+      <stop offset="1" stop-color="#f7c17f"/>
+    </linearGradient>
+    <radialGradient id="sunGlow">
+      <stop offset="0" stop-color="#fff8d3" stop-opacity=".98"/>
+      <stop offset=".42" stop-color="#ffd58c" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#ffad78" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff4c5"/>
+      <stop offset="1" stop-color="#ffca85"/>
+    </linearGradient>
+    <linearGradient id="farMountain" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#896078"/>
+      <stop offset="1" stop-color="#55405f"/>
+    </linearGradient>
+    <linearGradient id="mainMountain" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#66506a"/>
+      <stop offset=".48" stop-color="#3b354f"/>
+      <stop offset="1" stop-color="#202d39"/>
+    </linearGradient>
+    <linearGradient id="mountainLight" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f3ae89" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#9a6173" stop-opacity=".05"/>
+    </linearGradient>
+    <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff6d8"/>
+      <stop offset=".55" stop-color="#ffd0a2"/>
+      <stop offset="1" stop-color="#f08b80"/>
+    </linearGradient>
+    <linearGradient id="stem" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#9bba75"/>
+      <stop offset="1" stop-color="#375d4d"/>
+    </linearGradient>
+    <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="flowerGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+  <rect width="700" height="1200" fill="url(#sky)"/>
+  <circle cx="352" cy="515" r="310" fill="url(#sunGlow)" filter="url(#softGlow)"/>
+  <circle cx="352" cy="515" r="194" fill="url(#sun)"/>
+  <g fill="#fff0d5" opacity=".22">
+    <path d="M-30 330c45-42 92-42 132-12 36-48 97-43 122-2 42-12 85 12 93 48H-30z"/>
+    <path d="M445 250c37-34 83-31 111-3 35-36 89-28 104 8 28-5 56 14 64 38H445z" opacity=".7"/>
+  </g>
+  <g fill="#f8c39a" opacity=".16">
+    <path d="M-30 420c54-35 105-22 136 4 42-38 96-24 119 8H-30z"/>
+    <path d="M475 380c54-34 101-17 125 12 34-20 75-12 105 20H475z"/>
+  </g>
+  <path d="M0 720 102 625l72 54 107-151 86 111 91-128 92 106 62-72 88 106v265H0z" fill="url(#farMountain)" opacity=".8"/>
+  <path d="m70 660 104 19 107-151-29 105 84-36-45 95 125-76 42 74 89-55-30 85 96-45 87 64v120H0z" fill="#443a56" opacity=".64"/>
+  <path d="M0 795q115-91 212-83 91 8 151-54 75 73 158 73 81 0 179 76v393H0z" fill="#3b344d" opacity=".72"/>
+  <path d="M0 890q160-120 279-83 87 27 148-40 85 67 273 73v360H0z" fill="#273947" opacity=".58"/>
+  <path d="M0 1020q126-86 222-75 117 15 195-70 120 66 283 49v276H0z" fill="#1c3038" opacity=".62"/>
+  <path d="M0 1200V914q121-75 220-84 94-9 130-115 46 90 127 127 92 42 223 7v351z" fill="url(#mainMountain)"/>
+  <path d="M350 715q-20 42-68 79 58-26 86-12 56 26 111 12-58-2-92-79-14-31-37-68z" fill="url(#mountainLight)" opacity=".8"/>
+  <path d="M350 715q-17 61-72 116 62-36 104-10 48 29 106 18-70-17-102-86-20-44-36-38z" fill="#f2ab87" opacity=".2"/>
+  <path d="M0 1040q112-63 202-47 114 20 199-38 115 42 299 10v235H0z" fill="#172e35" opacity=".82"/>
+  <g fill="#142d34">
+    <path d="M35 1010l32-105 32 105h-20v30H55v-30z"/>
+    <path d="M100 1040l28-92 29 92h-18v28h-21v-28z"/>
+    <path d="M565 1000l34-112 34 112h-21v34h-26v-34z"/>
+    <path d="M625 1032l26-86 27 86h-17v27h-20v-27z"/>
+  </g>
+  <g fill="none" stroke="#c98779" stroke-width="2" opacity=".35">
+    <path d="M0 1115q125-60 220-38t188-9"/>
+    <path d="M400 1120q135-51 300-27"/>
+  </g>
+  <ellipse cx="353" cy="444" rx="92" ry="70" fill="#ffe5b3" opacity=".52" filter="url(#flowerGlow)"/>
+  <path d="M350 444q-8 82-5 165t-7 104" fill="none" stroke="url(#stem)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M344 569q-53-49-79-20 19 46 77 40" fill="#729b70" stroke="#b0bd83" stroke-width="3"/>
+  <path d="M346 603q48-52 82-28-21 48-80 47" fill="#517c65" stroke="#b0bd83" stroke-width="3"/>
+  <g transform="translate(350 435)">
+    <g fill="url(#petal)" stroke="#fff0d2" stroke-width="3">
+      <ellipse cy="-48" rx="25" ry="54"/>
+      <ellipse cy="-48" rx="25" ry="54" transform="rotate(45)"/>
+      <ellipse cy="-48" rx="25" ry="54" transform="rotate(90)"/>
+      <ellipse cy="-48" rx="25" ry="54" transform="rotate(135)"/>
+      <ellipse cy="-48" rx="25" ry="54" transform="rotate(180)"/>
+      <ellipse cy="-48" rx="25" ry="54" transform="rotate(225)"/>
+      <ellipse cy="-48" rx="25" ry="54" transform="rotate(270)"/>
+      <ellipse cy="-48" rx="25" ry="54" transform="rotate(315)"/>
+    </g>
+    <circle r="29" fill="#c87755" stroke="#ffe8b0" stroke-width="5"/>
+    <circle r="19" fill="#f3c06f"/>
+    <g fill="#8b593d" opacity=".8">
+      <circle cx="-8" cy="-7" r="2.6"/><circle cx="3" cy="-10" r="2.4"/><circle cx="11" cy="-3" r="2.7"/>
+      <circle cx="-13" cy="4" r="2.4"/><circle cx="-2" cy="8" r="2.2"/><circle cx="8" cy="10" r="2.4"/>
+    </g>
+  </g>
+  <g fill="#142d34">
+    <path d="M0 1160q25-55 50-31 26-55 51-23 28-68 60-28 28-51 52-16 25-34 46-3 28-32 50 9 31-22 53 19 27-26 51 13 26-31 53 13 26-28 49 17 27-22 51 25 24-12 37 9v36H0z"/>
+  </g>
+  <g stroke="#a6bf83" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M52 1200q-8-46 7-82m-2 61q-25-25-35-46m37 28q18-28 34-30"/>
+    <path d="M615 1200q-4-44 15-80m-9 57q-23-25-31-45m36 25q16-24 29-25"/>
+  </g>
+  <g fill="#ffd8a4" opacity=".95">
+    <circle cx="84" cy="1087" r="6"/><circle cx="598" cy="1104" r="5"/><circle cx="172" cy="1154" r="4"/>
+  </g>
+</svg>
