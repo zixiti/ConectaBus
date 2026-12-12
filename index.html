@@ -1477,6 +1477,7 @@ html,body{background-color:var(--bg)!important}
       <div class="av-summary" id="avSummary"></div>
       <div class="av-filters" id="avFilters" aria-label="Filtrar avisos">
         <button class="av-filter" data-filter="todos" aria-pressed="true">Todos</button>
+        <button class="av-filter" data-filter="emerg" aria-pressed="false">Emergencias</button>
         <button class="av-filter" data-filter="demora" aria-pressed="false">Demoras</button>
         <button class="av-filter" data-filter="info" aria-pressed="false">Servicio</button>
         
@@ -2641,7 +2642,7 @@ $("v-ajustes").addEventListener("click",function(e){
         demoAvisos.unshift({demoId:"demo-emerg-"+emergencyLine,tipo:"emerg",etiqueta:"EMERGENCIA",t:"¡EMERGENCIA SIMULADA EN LA LÍNEA "+emergencyLine+"!",h:hhmm(),lineaNum:emergencyLine,linea:"Línea "+emergencyLine+" · "+emergencyRoute.nombre,zona:(TRIP&&TRIP.parada)?TRIP.parada:"Recorrido de la línea",detalle:"Esta alerta fue generada desde Modo demostración. No es una emergencia real ni un reporte oficial.",prioridad:"alta",demo:true});
         showGlobalAlert("¡EMERGENCIA SIMULADA!","Línea "+emergencyLine+". "+emergencyText);
         if(typeof window.cbNotify==="function")window.cbNotify("🚨 Emergencia simulada",emergencyText,"safety");
-        sendSystemNotification("🚨 EMERGENCIA SIMULADA · LÍNEA "+emergencyLine,emergencyText,"conectabus-demo-emergency-"+emergencyLine);
+        sendSystemNotification("🚨 EMERGENCIA SIMULADA · LÍNEA "+emergencyLine,emergencyText,"conectabus-demo-emergency-"+emergencyLine).then(function(result){var status=$("estadoEm");if(status&&emergencia)status.textContent="Emergencia simulada activa. "+result;});
       }else{
         showGlobalAlert("¡EMERGENCIA SIMULADA!","Se activó una alerta de demostración. Elegí una línea para asociarla al aviso.");
       }
@@ -2671,6 +2672,7 @@ $("v-ajustes").addEventListener("click",function(e){
     SPEED=8;
     avN=0;
     var alertToClose=document.getElementById("cbGlobalAlert");if(alertToClose)alertToClose.remove();
+    var busAlertToReset=document.getElementById("busApproachAlert");if(busAlertToReset){busAlertToReset.classList.remove("on");busAlertToReset.textContent="";}
   }
   if(id==="aCopy"){
     var m=$("aMsg");
