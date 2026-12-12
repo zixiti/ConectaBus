@@ -1668,6 +1668,7 @@ var LINEAS = [
 ];
 var BUSES = []; // No mostrar colectivos ficticios: solo líneas oficiales elegidas por el usuario.
 var AVISOS = []; // Avisos recibidos desde Central ConectaBus; se filtran por línea seleccionada.
+var demoAvisos = []; // Avisos locales de demostración; no se mezclan con los avisos remotos.
 var IGNORED_CENTRAL_KEY="conectabus_avisos_ignorados_v1";
 var ignoredCentralNotices={};
 try{ignoredCentralNotices=JSON.parse(localStorage.getItem(IGNORED_CENTRAL_KEY)||"{}")||{}}catch(e){ignoredCentralNotices={}}
@@ -2144,23 +2145,29 @@ function renderAvisos(){
   var route=selectedAvisoRoute();
   var lineKey=route?String(route.num):"";
   var lineLabel=route?("Línea "+route.num+" · "+route.nombre):"Sin colectivo seleccionado";
-  var all=AVISOS.filter(function(a){
+  var central=AVISOS.filter(function(a){
     return lineKey&&String(a.lineaNum||"")===lineKey&&a.remoteId&&!ignoredCentralNotices[String(a.remoteId)];
   });
+  var localDemo=demoAvisos.filter(function(a){
+    return lineKey&&String(a.lineaNum||"")===lineKey;
+  });
+  var all=central.concat(localDemo);
   var nDem=all.filter(function(a){return a.tipo==="demora"}).length;
   var nInfo=all.filter(function(a){return a.tipo==="info"}).length;
-  var nEm=0;
-  if($("avSelectedLine"))$("avSelectedLine").textContent=route?"Mostrando avisos publicados desde Central ConectaBus para "+lineLabel:"Elegí un colectivo para ver sus avisos.";
-  if($("avSummary"))$("avSummary").innerHTML='<div class="av-stat"><b>'+nDem+'</b><small>Demoras</small></div><div class="av-stat"><b>'+nInfo+'</b><small>Servicio</small></div>';
+  var nEm=all.filter(function(a){return a.tipo==="emerg"}).length;
+  if($("avSelectedLine"))$("avSelectedLine").textContent=route?"Mostrando avisos de Central y pruebas de demostración para "+lineLabel:"Elegí un colectivo para ver sus avisos.";
+  if($("avSummary"))$("avSummary").innerHTML='<div class="av-stat"><b>'+nDem+'</b><small>Demoras</small></div><div class="av-stat"><b>'+nEm+'</b><small>Urgentes</small></div><div class="av-stat"><b>'+nInfo+'</b><small>Servicio</small></div>';
   var filtered=all.filter(function(a){return filtroAvisos==="todos"||a.tipo===filtroAvisos});
-  var rank={demora:1,info:2};filtered.sort(function(a,b){return rank[a.tipo]-rank[b.tipo]});
-  var ic={demora:"↗",info:"i"};
+  var rank={emerg:0,demora:1,info:2};filtered.sort(function(a,b){return rank[a.tipo]-rank[b.tipo]});
+  var ic={emerg:"⚠",demora:"↗",info:"i"};
   $("avisos").innerHTML=filtered.length?filtered.map(function(a){
-    var kind=a.tipo==="demora"?"demora":"info";
-    var tagText=a.etiqueta||(kind==="demora"?"DEMORA":"SERVICIO");
-    var tag=kind==="demora"?'<span class="av-tag warn">'+avEsc(tagText)+'</span>':'<span class="av-tag">'+avEsc(tagText)+'</span>';
-    return '<article class="aviso '+kind+'"><span class="ic2 '+kind+'">'+ic[kind]+'</span><div class="av-body"><div class="av-top">'+tag+'<span class="av-tag">'+avEsc(lineLabel)+'</span></div><p><b>'+avEsc(a.t)+'</b></p>'+(a.detalle?'<div class="av-detail">'+avEsc(a.detalle)+'</div>':'')+'<div class="av-meta"><span>⌖ '+avEsc(a.zona||"Recorrido completo")+'</span><span>◷ '+avEsc(a.h||"Sin hora")+'</span><span>CENTRAL</span></div><button type="button" class="av-filter" data-ignore-central="'+avEsc(a.remoteId)+'" style="margin-top:9px">Ignorar aviso</button></div></article>';
-  }).join(""):'<div class="av-empty">No hay avisos publicados desde la Central para '+avEsc(lineLabel)+' que coincidan con este filtro.</div>';
+    var kind=a.tipo==="emerg"?"emerg":a.tipo==="demora"?"demora":"info";
+    var tagText=a.etiqueta||(kind==="demora"?"DEMORA":kind==="emerg"?"EMERGENCIA":"SERVICIO");
+    var tag=kind==="demora"?'<span class="av-tag warn">'+avEsc(tagText)+'</span>':kind==="emerg"?'<span class="av-tag crit">'+avEsc(tagText)+'</span>':'<span class="av-tag">'+avEsc(tagText)+'</span>';
+    var source=a.demo?'<span class="av-tag">DEMOSTRACIÓN</span>':'<span class="av-tag">CENTRAL</span>';
+    var action=a.remoteId?'<button type="button" class="av-filter" data-ignore-central="'+avEsc(a.remoteId)+'" style="margin-top:9px">Ignorar aviso</button>':a.demoId?'<button type="button" class="av-filter" data-dismiss-demo="'+avEsc(a.demoId)+'" style="margin-top:9px">Quitar aviso de prueba</button>':'';
+    return '<article class="aviso '+kind+'"><span class="ic2 '+kind+'">'+ic[kind]+'</span><div class="av-body"><div class="av-top">'+tag+'<span class="av-tag">'+avEsc(lineLabel)+'</span>'+source+'</div><p><b>'+avEsc(a.t)+'</b></p>'+(a.detalle?'<div class="av-detail">'+avEsc(a.detalle)+'</div>':'')+'<div class="av-meta"><span>⌖ '+avEsc(a.zona||"Recorrido completo")+'</span><span>◷ '+avEsc(a.h||"Sin hora")+'</span></div>'+action+'</div></article>';
+  }).join(""):'<div class="av-empty">No hay avisos publicados desde la Central ni pruebas de demostración para '+avEsc(lineLabel)+' que coincidan con este filtro.</div>';
   $("banner").classList.toggle("on",emergencia);$("banner2").classList.toggle("on",emergencia);
   $("nAv").textContent=all.length;$("nAv").style.display=all.length?"flex":"none";
   $("svcT").textContent=route?"Avisos vinculados a Línea "+route.num+" · "+route.nombre:"Elegí un colectivo para consultar sus avisos.";
@@ -2169,7 +2176,7 @@ function renderAvisos(){
   $("estadoEm").style.color=emergencia?"var(--danger)":"";
 }
 if($("avFilters"))$("avFilters").addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button[data-filter]"):null;if(!b)return;filtroAvisos=b.dataset.filter;[].forEach.call($("avFilters").querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});renderAvisos()});
-$("avisos").addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button[data-ignore-central]"):null;if(!b)return;var id=String(b.dataset.ignoreCentral||"");if(!id)return;ignoredCentralNotices[id]=true;try{localStorage.setItem(IGNORED_CENTRAL_KEY,JSON.stringify(ignoredCentralNotices))}catch(err){}renderAvisos()});
+$("avisos").addEventListener("click",function(e){var demo=e.target.closest?e.target.closest("button[data-dismiss-demo]"):null;if(demo){var demoId=String(demo.dataset.dismissDemo||"");demoAvisos=demoAvisos.filter(function(a){return a.demoId!==demoId});renderAvisos();renderAjustes();return;}var b=e.target.closest?e.target.closest("button[data-ignore-central]"):null;if(!b)return;var id=String(b.dataset.ignoreCentral||"");if(!id)return;ignoredCentralNotices[id]=true;try{localStorage.setItem(IGNORED_CENTRAL_KEY,JSON.stringify(ignoredCentralNotices))}catch(err){}renderAvisos()});
 var sosButton=$("sos");if(sosButton)sosButton.remove();
 var PARADA_URL="https://www.google.com/maps/search/?api=1&query=Plaza+San+Mart%C3%ADn%2C+San+Rafael%2C+Mendoza%2C+Argentina";
 function sinUbicacion(out){
@@ -2531,10 +2538,32 @@ function renderQR(){
   if(typeof qrcode!=="function"){box.innerHTML='<p class="note" style="color:#333">No se pudo cargar el generador de QR. Probá con conexión a internet.</p>';return}
   try{var qr=qrcode(0,"M");qr.addData(QRURL);qr.make();box.innerHTML=qr.createSvgTag(5,2)}catch(e){box.innerHTML='<p class="note" style="color:#333">No se pudo generar el QR.</p>'}
 }
+function sendSystemNotification(title,detail,tag){
+  if(!window.isSecureContext)return Promise.resolve("La notificación del teléfono requiere abrir ConectaBus mediante HTTPS.");
+  if(!("Notification" in window))return Promise.resolve("Este navegador no admite notificaciones del sistema; la alerta quedó visible dentro de ConectaBus.");
+  var permissionPromise;
+  try{
+    permissionPromise=Notification.permission==="default"?Notification.requestPermission():Promise.resolve(Notification.permission);
+  }catch(error){return Promise.resolve("No se pudo solicitar permiso de notificaciones: "+(error&&error.message||error));}
+  return Promise.resolve(permissionPromise).then(function(permission){
+    if(permission!=="granted")return permission==="denied"?"Permiso de notificaciones bloqueado. Habilitalo en los ajustes del navegador o del teléfono.":"No se concedió permiso para mostrar notificaciones.";
+    var options={body:detail,icon:"./icon-192.png",badge:"./icon-192.png",tag:tag||("conectabus-"+Date.now()),renotify:true,vibrate:[220,100,220,100,350],data:{url:new URL("./#avisos",location.href).href}};
+    if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){
+      return navigator.serviceWorker.getRegistration().then(function(reg){
+        if(reg&&typeof reg.showNotification==="function")return reg.showNotification(title,options);
+        return new Notification(title,options);
+      }).then(function(){return "Notificación enviada al teléfono."});
+    }
+    new Notification(title,options);
+    return "Notificación enviada al teléfono.";
+  }).catch(function(error){
+    return "La alerta quedó en ConectaBus, pero el teléfono no aceptó la notificación: "+(error&&error.message||error);
+  });
+}
 function showGlobalAlert(title,detail){
   var old=document.getElementById("cbGlobalAlert");if(old)old.remove();
   var box=document.createElement("div");box.id="cbGlobalAlert";box.className="cb-global-alert"+(String(title).toLowerCase().indexOf("emerg")>=0?" cb-alert-emergency":String(title).toLowerCase().indexOf("demora")>=0?" cb-alert-delay":"");box.setAttribute("role","alert");box.setAttribute("aria-live","assertive");
-  box.innerHTML='<div>⚠️ '+title+'</div><small>'+detail+'</small><button type="button" aria-label="Cerrar alerta">Entendido</button>';
+  box.innerHTML='<div>⚠️ '+avEsc(title)+'</div><small>'+avEsc(detail)+'</small><button type="button" aria-label="Cerrar alerta">Entendido</button>';
   document.body.appendChild(box);box.querySelector("button").addEventListener("click",function(){box.remove()});
   try{playTripAlarm()}catch(e){}
   setTimeout(function(){if(box.parentNode)box.remove()},12000);
@@ -2588,25 +2617,61 @@ $("v-ajustes").addEventListener("click",function(e){
     var activeRoute=selectedAvisoRoute();
     if(activeRoute){
       var activeKey=String(activeRoute.num),delayId="demo-delay-"+activeKey;
-      var existing=AVISOS.findIndex(function(a){return a.id===delayId});
-      if(existing>=0){AVISOS.splice(existing,1)}
+      var existing=demoAvisos.findIndex(function(a){return a.demoId===delayId});
+      if(existing>=0){demoAvisos.splice(existing,1)}
       else{
-        AVISOS.unshift({id:delayId,tipo:"demora",etiqueta:"DEMORA",t:"Demora estimada de 10 minutos por circulación lenta.",h:hhmm(),lineaNum:activeKey,linea:"Línea "+activeKey+" · "+activeRoute.nombre,zona:(TRIP&&TRIP.parada)?TRIP.parada:"Recorrido de la línea",detalle:"Demora de demostración asociada únicamente a tu colectivo seleccionado. No es un dato GPS ni un reporte oficial.",prioridad:"media",demo:true});
-        showGlobalAlert("¡LÍNEA "+activeKey+" CON DEMORA!","Aviso de prueba: estimación de 10 minutos. Revisá Avisos para ver el detalle.");
+        var delayText="Demora estimada de 10 minutos por circulación lenta.";
+        demoAvisos.unshift({demoId:delayId,tipo:"demora",etiqueta:"DEMORA",t:delayText,h:hhmm(),lineaNum:activeKey,linea:"Línea "+activeKey+" · "+activeRoute.nombre,zona:(TRIP&&TRIP.parada)?TRIP.parada:"Recorrido de la línea",detalle:"Demora de demostración asociada únicamente a tu colectivo seleccionado. No es un dato GPS ni un reporte oficial.",prioridad:"media",demo:true});
+        showGlobalAlert("¡LÍNEA "+activeKey+" CON DEMORA!",delayText+" Aviso de prueba.");
+        if(typeof window.cbNotify==="function")window.cbNotify("Demora simulada","Línea "+activeKey+" · "+delayText,"demo");
+        sendSystemNotification("Demora simulada · Línea "+activeKey,delayText,"conectabus-demo-delay-"+activeKey);
       }
+    }else{
+      showGlobalAlert("Elegí una línea","Primero seleccioná un colectivo para simular una demora.");
     }
   }
-  if(id==="dEmerg")emergencia=!emergencia;
+  if(id==="dEmerg"){
+    var emergencyRoute=selectedAvisoRoute();
+    if(!emergencia){
+      emergencia=true;
+      if(emergencyRoute){
+        var emergencyLine=String(emergencyRoute.num);
+        var emergencyText="Se activó una emergencia de demostración para Línea "+emergencyLine+". Revisá el aviso y seguí las indicaciones del personal responsable.";
+        demoAvisos=demoAvisos.filter(function(a){return a.demoId!=="demo-emerg-"+emergencyLine});
+        demoAvisos.unshift({demoId:"demo-emerg-"+emergencyLine,tipo:"emerg",etiqueta:"EMERGENCIA",t:"¡EMERGENCIA SIMULADA EN LA LÍNEA "+emergencyLine+"!",h:hhmm(),lineaNum:emergencyLine,linea:"Línea "+emergencyLine+" · "+emergencyRoute.nombre,zona:(TRIP&&TRIP.parada)?TRIP.parada:"Recorrido de la línea",detalle:"Esta alerta fue generada desde Modo demostración. No es una emergencia real ni un reporte oficial.",prioridad:"alta",demo:true});
+        showGlobalAlert("¡EMERGENCIA SIMULADA!","Línea "+emergencyLine+". "+emergencyText);
+        if(typeof window.cbNotify==="function")window.cbNotify("🚨 Emergencia simulada",emergencyText,"safety");
+        sendSystemNotification("🚨 EMERGENCIA SIMULADA · LÍNEA "+emergencyLine,emergencyText,"conectabus-demo-emergency-"+emergencyLine);
+      }else{
+        showGlobalAlert("¡EMERGENCIA SIMULADA!","Se activó una alerta de demostración. Elegí una línea para asociarla al aviso.");
+      }
+    }else{
+      emergencia=false;
+      demoAvisos=demoAvisos.filter(function(a){return a.tipo!=="emerg"});
+      var currentAlert=document.getElementById("cbGlobalAlert");
+      if(currentAlert&&currentAlert.classList.contains("cb-alert-emergency"))currentAlert.remove();
+    }
+  }
   if(id==="dAviso"){
     var activeRouteForNotice=selectedAvisoRoute();
     if(activeRouteForNotice){
       var a=AVEJ[avN%AVEJ.length];avN++;
       var lineKey=String(activeRouteForNotice.num);
-      AVISOS.unshift({tipo:a.tipo,etiqueta:a.etiqueta,t:a.t,h:hhmm()+" · demo",lineaNum:lineKey,linea:"Línea "+lineKey+" · "+activeRouteForNotice.nombre,zona:(TRIP&&TRIP.parada)?TRIP.parada:a.zona,detalle:a.detalle,prioridad:a.tipo==="emerg"?"alta":a.tipo==="demora"?"media":"baja",demo:true});
+      var demoId="demo-notice-"+Date.now()+"-"+avN;
+      demoAvisos.unshift({demoId:demoId,tipo:a.tipo,etiqueta:a.etiqueta,t:a.t,h:hhmm()+" · demo",lineaNum:lineKey,linea:"Línea "+lineKey+" · "+activeRouteForNotice.nombre,zona:(TRIP&&TRIP.parada)?TRIP.parada:a.zona,detalle:a.detalle,prioridad:a.tipo==="demora"?"media":"baja",demo:true});
+      if(typeof window.cbNotify==="function")window.cbNotify("Aviso de demostración",a.t+" · Línea "+lineKey,"demo");
+      sendSystemNotification("Aviso de demostración · Línea "+lineKey,a.t,"conectabus-demo-notice-"+demoId);
     }
   }
   if(id==="dFast")SPEED=SPEED>8?8:40;
-  if(id==="dReset"){AVISOS.length=0;busApproachNotice=null;emergencia=false;SPEED=8;avN=0}
+  if(id==="dReset"){
+    demoAvisos=[];
+    busApproachNotice=null;
+    emergencia=false;
+    SPEED=8;
+    avN=0;
+    var alertToClose=document.getElementById("cbGlobalAlert");if(alertToClose)alertToClose.remove();
+  }
   if(id==="aCopy"){
     var m=$("aMsg");
     if(navigator.share){navigator.share({title:"ConectaBus",url:QRURL}).catch(function(){})}
@@ -2951,7 +3016,7 @@ if(!TRIP.confirmed&&PR.setupReminder!==false){setTimeout(function(){var n=docume
     ensureMovingBus();
     if(!simBusMetrics||!simBusMetrics.total)simBusMetrics=pathMetrics(simBusProfile);
     var now=Date.now(),dt=Math.min(1800,Math.max(0,now-simBusLast));simBusLast=now;
-    if(!force)simBusProgress=(simBusProgress+dt/85000)%1;
+    if(!force)simBusProgress=(simBusProgress+dt/85000*Math.max(.25,Number(SPEED)||8)/8)%1;
     var local=atDistance(simBusMetrics,simBusMetrics.total*simBusProgress),world=localToWorld(local);
     movingBus.setAttribute("transform","translate("+world[0].toFixed(1)+" "+world[1].toFixed(1)+")");
     var data=currentRoute(),ix=Math.max(0,data.stops.indexOf(selectedStop)),num=data.r.num;
@@ -3058,6 +3123,7 @@ if(!TRIP.confirmed&&PR.setupReminder!==false){setTimeout(function(){var n=docume
   PR.homeOrder=PR.homeOrder||"default";PR.hud=!!PR.hud;PR.largeTap=!!PR.largeTap;PR.alarmTone=PR.alarmTone||"classic";PR.profile=PR.profile||"balanced";
   function applyExtraPrefs(){document.documentElement.classList.toggle("cb-hud",!!PR.hud);document.documentElement.classList.toggle("cb-touch-large",!!PR.largeTap);var layout=$("cbHomeLayout");if(layout)layout.setAttribute("data-order",PR.homeOrder||"default");Object.keys(PR.homeModules).forEach(function(k){var el=document.querySelector('[data-home-module="'+k+'"]');if(el)el.hidden=!PR.homeModules[k]});}
   function notify(title,body,type){var a=safeJSON("cb_notifications",[]);a.unshift({id:Date.now()+Math.random(),title:title,body:body,type:type||"info",at:new Date().toLocaleString("es-AR"),read:false});put("cb_notifications",a.slice(0,30));renderNotifications();}
+  window.cbNotify=notify;
   function renderNotifications(){var a=safeJSON("cb_notifications",[]),host=$("cbNotificationsList");if(!host)return;host.innerHTML=a.length?a.slice(0,7).map(function(n){return '<div class="cb-notice-item '+(!n.read?"unread":"")+'"><b>'+esc(n.title)+'</b><small>'+esc(n.body)+' · '+esc(n.at)+'</small></div>'}).join(""):'<p class="note">Todavía no hay novedades guardadas. Cuando guardes viajes o registres actividades, aparecerán acá.</p>';var unread=a.filter(function(n){return !n.read}).length;var kicker=host.closest(".card")&&host.closest(".card").querySelector(".cb-kicker");if(kicker)kicker.textContent="CENTRO DE NOTIFICACIONES · "+unread+" NUEVAS";}
   function markNotificationsRead(){var a=safeJSON("cb_notifications",[]);a.forEach(function(n){n.read=true});put("cb_notifications",a);renderNotifications()}
   function readStats(){var raw=safeJSON("cb_stats",{});if(!raw||typeof raw!=="object"||Array.isArray(raw))raw={};var lines=raw.lines&&typeof raw.lines==="object"&&!Array.isArray(raw.lines)?raw.lines:{};var clean={};Object.keys(lines).forEach(function(k){var n=Math.max(0,Math.floor(Number(lines[k])||0));if(n)clean[k]=n});return {completed:Math.max(0,Math.floor(Number(raw.completed)||0)),lines:clean,last:raw.last||null,history:Array.isArray(raw.history)?raw.history:[]};}
@@ -3191,7 +3257,7 @@ if(!TRIP.confirmed&&PR.setupReminder!==false){setTimeout(function(){var n=docume
   $("cbHudToggle").addEventListener("click",function(e){var b=e.target.closest("[data-extra-pref]");if(!b)return;PR.hud=b.dataset.value==="1";lsSet("cb_prefs",PR);applyExtraPrefs();renderAdvanced()});$("cbTouchToggle").addEventListener("click",function(e){var b=e.target.closest("[data-extra-pref]");if(!b)return;PR.largeTap=b.dataset.value==="1";lsSet("cb_prefs",PR);applyExtraPrefs();renderAdvanced()});
   $("cbHomeModuleToggles").addEventListener("change",function(e){var x=e.target;if(!x.matches("[data-home-toggle]"))return;PR.homeModules[x.dataset.homeToggle]=x.checked;lsSet("cb_prefs",PR);applyExtraPrefs()});$("cbHomeOrder").addEventListener("change",function(){PR.homeOrder=this.value;lsSet("cb_prefs",PR);applyExtraPrefs()});
   $("cbResetAdvanced").addEventListener("click",function(){if(!confirm("¿Restablecer perfiles, HUD, tarjetas y accesibilidad?"))return;PR.profile="balanced";PR.alarmTone="classic";PR.hud=false;PR.largeTap=false;PR.homeOrder="default";PR.homeModules={progress:true,weather:true,notifications:true,stats:true,offline:true};applyProfile("balanced");renderAdvanced();applyExtraPrefs()});
-  $("cbLabNotice").addEventListener("click",function(){notify("Aviso de prueba","Esta notificación fue creada desde el Laboratorio. No es un aviso oficial.","demo");$("cbLabStatus").textContent="Notificación de prueba agregada al centro de actividad.";});$("cbLabAlarm").addEventListener("click",function(){playTripAlarm();$("cbLabStatus").textContent="Prueba de alarma solicitada. El sonido depende del volumen y los permisos del dispositivo.";});$("cbLabPlanner").addEventListener("click",function(){location.hash="#lineas";setTimeout(function(){var el=$("cbJourneyPlanner");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},120);});$("cbLabProgress").addEventListener("click",function(){location.hash="#inicio";setTimeout(function(){var el=$("cbHomeProgress");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},120);});$("cbLabSafety").addEventListener("click",function(){location.hash="#emergencia";setTimeout(function(){var el=$("cbSafeStatus");if(el)el.scrollIntoView({behavior:"smooth",block:"center"});},120);});
+  $("cbLabNotice").addEventListener("click",function(){var title="Notificación de prueba",body="Esta notificación fue creada desde el Laboratorio. No es un aviso oficial.";notify(title,body,"demo");sendSystemNotification(title,body,"conectabus-lab-notice-"+Date.now()).then(function(result){$("cbLabStatus").textContent="Aviso guardado en el centro de notificaciones. "+result;});});$("cbLabAlarm").addEventListener("click",function(){var title="Prueba de alarma de ConectaBus",body="La alarma, la vibración y las notificaciones del Laboratorio están funcionando.";notify(title,body,"demo");showGlobalAlert("PRUEBA DE ALARMA",body);sendSystemNotification(title,body,"conectabus-lab-alarm-"+Date.now()).then(function(result){$("cbLabStatus").textContent="Alarma ejecutada dentro de ConectaBus. "+result;});});$("cbLabPlanner").addEventListener("click",function(){location.hash="#lineas";setTimeout(function(){var el=$("cbJourneyPlanner");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},120);});$("cbLabProgress").addEventListener("click",function(){location.hash="#inicio";setTimeout(function(){var el=$("cbHomeProgress");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},120);});$("cbLabSafety").addEventListener("click",function(){location.hash="#emergencia";setTimeout(function(){var el=$("cbSafeStatus");if(el)el.scrollIntoView({behavior:"smooth",block:"center"});},120);});
   $("cbWeatherBody").addEventListener("click",function(e){var b=e.target.closest("[data-weather-retry]");if(b)weatherLoad(true);});
   window.addEventListener("online",function(){connectionStatus();weatherLoad()});window.addEventListener("offline",connectionStatus);
   var lastSig=TRIP.confirmed?TRIP.linea+"|"+TRIP.dir+"|"+TRIP.parada:"";window.addEventListener("cb-trip-updated",function(){var sig=TRIP.confirmed?TRIP.linea+"|"+TRIP.dir+"|"+TRIP.parada:"";if(sig&&sig!==lastSig){TRIP.progressIndex=Math.max(0,currentStops().indexOf(TRIP.parada));delete TRIP.completedAt;delete TRIP.completedLine;delete TRIP.completedStop;delete TRIP.completedFromStop;put("cb_trip",TRIP);notify("Viaje guardado",lineName(TRIP.linea)+" · "+TRIP.parada,"trip");lastSig=sig;}if(!sig)lastSig="";progressRender();renderStats();renderQuickTripStatus();});
