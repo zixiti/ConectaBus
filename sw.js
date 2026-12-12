@@ -1,5 +1,5 @@
 /* ConectaBus · caché de la interfaz para instalaciones HTTPS */
-const CACHE_NAME = "conectabus-shell-v38";
+const CACHE_NAME = "conectabus-shell-v39";
 const INDEX_URL = new URL("./index.html", self.registration.scope).href;
 const CORE_FILES = [INDEX_URL, "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png", "./assets/backrooms-level0.webp?v=2", "./assets/backrooms-level-minus1.svg", "./assets/backrooms-level94.webp", "./assets/backrooms-level94.svg", "./assets/conectabus-flower-bg.webp", "./assets/flor-del-atardecer.svg"];
 self.addEventListener("install", event => {
@@ -39,4 +39,21 @@ self.addEventListener("fetch", event => {
     }
     return response;
   })));
+});
+
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  const data = event.notification.data || {};
+  const target = data.url ? new URL(data.url, self.registration.scope).href : new URL("./#avisos", self.registration.scope).href;
+  event.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(clientList => {
+    for (const client of clientList) {
+      if (new URL(client.url).origin === new URL(self.registration.scope).origin && "focus" in client) {
+        if ("navigate" in client) {
+          return client.navigate(target).then(navigated => (navigated || client).focus()).catch(() => client.focus());
+        }
+        return client.focus();
+      }
+    }
+    return self.clients.openWindow ? self.clients.openWindow(target) : undefined;
+  }));
 });
