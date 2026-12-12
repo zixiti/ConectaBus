@@ -1094,16 +1094,7 @@ html,body{background-color:var(--bg)!important}
 <body>
 
 
-  <div class="cb-l94-atmosphere" aria-hidden="true"><span class="cb-l94-day-glow"></span><span class="cb-l94-night-lights"></span></div><div class="cb-l94-village" aria-hidden="true"><span class="cb-l94-sun"></span><span class="cb-l94-moon"></span><span class="cb-l94-clouds"></span><span class="cb-l94-village-houses"></span><span class="cb-l94-village-windows"></span></div>
-  <div class="cb-flower-vfx" aria-hidden="true"><span class="cb-flower-clouds"></span><span class="cb-flower-grass-breeze"></span></div>
-  <div class="cb-exit-lights" aria-hidden="true"><span class="exit-strobe exit-one"></span><span class="exit-strobe exit-two"></span><span class="exit-strobe exit-three"></span><span class="exit-room-wash"></span></div>
-  <div class="cb-backrooms-bulb light-a"></div><div class="cb-backrooms-bulb light-b"></div>
-  <div class="cb-backrooms-bulb light-c"></div><div class="cb-backrooms-bulb light-d"></div>
-  <div class="cb-backrooms-bulb light-e"></div><div class="cb-backrooms-bulb light-f"></div>
-  <div class="cb-backrooms-local-dark"></div><div class="cb-backrooms-scan"></div>
-</div>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-mapa" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
   <symbol id="i-avisos" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
   <symbol id="i-horarios" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
@@ -2415,7 +2406,7 @@ PR.skin=PR.skin||"classic";if(PR.skin==="pink"){PR.skin="classic";lsSet("cb_pref
 if(typeof PR.sound!=="boolean")PR.sound=true;if(typeof PR.vibration!=="boolean")PR.vibration=true;if(typeof PR.dataSaver!=="boolean")PR.dataSaver=false;if(typeof PR.setupReminder!=="boolean")PR.setupReminder=true;
 PR.leadMinutes=[3,5,10,15].indexOf(+PR.leadMinutes)>=0?+PR.leadMinutes:5;
 function applyPrefs(){
-  var r=document.documentElement;if(!r)return;r.removeAttribute("data-animated-skin");
+  var r=document.documentElement;if(!r)return;
   if(PR.theme==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",PR.theme);
   r.classList.toggle("big",!!PR.big);
   var dark=PR.theme==="dark"||(PR.theme==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
