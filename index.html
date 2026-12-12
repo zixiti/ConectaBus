@@ -2540,25 +2540,45 @@ function renderQR(){
   try{var qr=qrcode(0,"M");qr.addData(QRURL);qr.make();box.innerHTML=qr.createSvgTag(5,2)}catch(e){box.innerHTML='<p class="note" style="color:#333">No se pudo generar el QR.</p>'}
 }
 function sendSystemNotification(title,detail,tag){
-  if(!window.isSecureContext)return Promise.resolve("La notificación del teléfono requiere abrir ConectaBus mediante HTTPS.");
-  if(!("Notification" in window))return Promise.resolve("Este navegador no admite notificaciones del sistema; la alerta quedó visible dentro de ConectaBus.");
+  if(!window.isSecureContext)return Promise.resolve("Para enviar notificaciones del teléfono, abrí ConectaBus desde su dirección HTTPS.");
+  if(!("Notification" in window))return Promise.resolve("Este navegador no admite notificaciones del sistema. El aviso sí quedó guardado dentro de ConectaBus.");
   var permissionPromise;
   try{
+    /* La solicitud de permiso se inicia inmediatamente desde el toque del usuario. */
     permissionPromise=Notification.permission==="default"?Notification.requestPermission():Promise.resolve(Notification.permission);
-  }catch(error){return Promise.resolve("No se pudo solicitar permiso de notificaciones: "+(error&&error.message||error));}
+  }catch(error){
+    return Promise.resolve("No se pudo solicitar permiso: "+(error&&error.message||error));
+  }
   return Promise.resolve(permissionPromise).then(function(permission){
-    if(permission!=="granted")return permission==="denied"?"Permiso de notificaciones bloqueado. Habilitalo en los ajustes del navegador o del teléfono.":"No se concedió permiso para mostrar notificaciones.";
-    var options={body:detail,icon:"./icon-192.png",badge:"./icon-192.png",tag:tag||("conectabus-"+Date.now()),renotify:true,vibrate:[220,100,220,100,350],data:{url:new URL("./#avisos",location.href).href}};
-    if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){
-      return navigator.serviceWorker.getRegistration().then(function(reg){
-        if(reg&&typeof reg.showNotification==="function")return reg.showNotification(title,options);
-        return new Notification(title,options);
-      }).then(function(){return "Notificación enviada al teléfono."});
+    if(permission!=="granted"){
+      if(permission==="denied")return "Las notificaciones están bloqueadas para ConectaBus. En Android: Ajustes > Aplicaciones > Chrome (o ConectaBus) > Notificaciones y habilitalas.";
+      return "No se concedió el permiso para mostrar notificaciones.";
     }
-    new Notification(title,options);
-    return "Notificación enviada al teléfono.";
+    var options={
+      body:String(detail||"Tenés una novedad en ConectaBus."),
+      icon:new URL("./icon-192.png",location.href).href,
+      badge:new URL("./icon-192.png",location.href).href,
+      tag:tag||("conectabus-"+Date.now()),
+      renotify:true,
+      vibrate:[220,100,220,100,350],
+      data:{url:new URL("./#avisos",location.href).href}
+    };
+    /* En Android la API Notification() directa no funciona de forma fiable:
+       se debe mostrar desde una Service Worker activa. */
+    if("serviceWorker" in navigator){
+      var registrationPromise=navigator.serviceWorker.ready;
+      if(!navigator.serviceWorker.controller){
+        registrationPromise=navigator.serviceWorker.register("./sw.js").then(function(){return navigator.serviceWorker.ready;});
+      }
+      return registrationPromise.then(function(reg){
+        if(!reg||typeof reg.showNotification!=="function")throw new Error("El servicio de notificaciones todavía no está disponible. Cerrá y volvé a abrir ConectaBus.");
+        return reg.showNotification(String(title||"ConectaBus"),options);
+      }).then(function(){return "¡Notificación enviada al teléfono! Revisá el panel de notificaciones de Android."});
+    }
+    new Notification(String(title||"ConectaBus"),options);
+    return "¡Notificación enviada!";
   }).catch(function(error){
-    return "La alerta quedó en ConectaBus, pero el teléfono no aceptó la notificación: "+(error&&error.message||error);
+    return "El aviso quedó guardado dentro de ConectaBus, pero no se pudo mostrar en el teléfono: "+(error&&error.message||error);
   });
 }
 function showGlobalAlert(title,detail){
@@ -3259,7 +3279,26 @@ if(!TRIP.confirmed&&PR.setupReminder!==false){setTimeout(function(){var n=docume
   $("cbHudToggle").addEventListener("click",function(e){var b=e.target.closest("[data-extra-pref]");if(!b)return;PR.hud=b.dataset.value==="1";lsSet("cb_prefs",PR);applyExtraPrefs();renderAdvanced()});$("cbTouchToggle").addEventListener("click",function(e){var b=e.target.closest("[data-extra-pref]");if(!b)return;PR.largeTap=b.dataset.value==="1";lsSet("cb_prefs",PR);applyExtraPrefs();renderAdvanced()});
   $("cbHomeModuleToggles").addEventListener("change",function(e){var x=e.target;if(!x.matches("[data-home-toggle]"))return;PR.homeModules[x.dataset.homeToggle]=x.checked;lsSet("cb_prefs",PR);applyExtraPrefs()});$("cbHomeOrder").addEventListener("change",function(){PR.homeOrder=this.value;lsSet("cb_prefs",PR);applyExtraPrefs()});
   $("cbResetAdvanced").addEventListener("click",function(){if(!confirm("¿Restablecer perfiles, HUD, tarjetas y accesibilidad?"))return;PR.profile="balanced";PR.alarmTone="classic";PR.hud=false;PR.largeTap=false;PR.homeOrder="default";PR.homeModules={progress:true,weather:true,notifications:true,stats:true,offline:true};applyProfile("balanced");renderAdvanced();applyExtraPrefs()});
-  $("cbLabNotice").addEventListener("click",function(){var title="Notificación de prueba",body="Esta notificación fue creada desde el Laboratorio. No es un aviso oficial.";notify(title,body,"demo");sendSystemNotification(title,body,"conectabus-lab-notice-"+Date.now()).then(function(result){$("cbLabStatus").textContent="Aviso guardado en el centro de notificaciones. "+result;});});$("cbLabAlarm").addEventListener("click",function(){var title="Prueba de alarma de ConectaBus",body="La alarma, la vibración y las notificaciones del Laboratorio están funcionando.";notify(title,body,"demo");showGlobalAlert("PRUEBA DE ALARMA",body);sendSystemNotification(title,body,"conectabus-lab-alarm-"+Date.now()).then(function(result){$("cbLabStatus").textContent="Alarma ejecutada dentro de ConectaBus. "+result;});});$("cbLabPlanner").addEventListener("click",function(){location.hash="#lineas";setTimeout(function(){var el=$("cbJourneyPlanner");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},120);});$("cbLabProgress").addEventListener("click",function(){location.hash="#inicio";setTimeout(function(){var el=$("cbHomeProgress");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},120);});$("cbLabSafety").addEventListener("click",function(){location.hash="#emergencia";setTimeout(function(){var el=$("cbSafeStatus");if(el)el.scrollIntoView({behavior:"smooth",block:"center"});},120);});
+  function runLabSystemNotification(buttonId,title,body,tag){
+    var button=$(buttonId),status=$("cbLabStatus");
+    if(button)button.disabled=true;
+    if(status)status.textContent="Preparando la notificación…";
+    try{notify(title,body,"demo");}catch(e){}
+    sendSystemNotification(title,body,tag).then(function(result){
+      if(status)status.textContent=result;
+    }).catch(function(error){
+      if(status)status.textContent="No se pudo completar la prueba: "+(error&&error.message||error);
+    }).then(function(){if(button)button.disabled=false;});
+  }
+  $("cbLabNotice").addEventListener("click",function(){
+    var title="Notificación de prueba",body="¡Funciona! Esta notificación fue enviada desde el Laboratorio de ConectaBus. No es un aviso oficial.";
+    runLabSystemNotification("cbLabNotice",title,body,"conectabus-lab-notice-"+Date.now());
+  });
+  $("cbLabAlarm").addEventListener("click",function(){
+    var title="Prueba de alarma de ConectaBus",body="La alarma, la vibración y las notificaciones del Laboratorio están funcionando.";
+    showGlobalAlert("PRUEBA DE ALARMA",body);
+    runLabSystemNotification("cbLabAlarm",title,body,"conectabus-lab-alarm-"+Date.now());
+  });$("cbLabPlanner").addEventListener("click",function(){location.hash="#lineas";setTimeout(function(){var el=$("cbJourneyPlanner");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},120);});$("cbLabProgress").addEventListener("click",function(){location.hash="#inicio";setTimeout(function(){var el=$("cbHomeProgress");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},120);});$("cbLabSafety").addEventListener("click",function(){location.hash="#emergencia";setTimeout(function(){var el=$("cbSafeStatus");if(el)el.scrollIntoView({behavior:"smooth",block:"center"});},120);});
   $("cbWeatherBody").addEventListener("click",function(e){var b=e.target.closest("[data-weather-retry]");if(b)weatherLoad(true);});
   window.addEventListener("online",function(){connectionStatus();weatherLoad()});window.addEventListener("offline",connectionStatus);
   var lastSig=TRIP.confirmed?TRIP.linea+"|"+TRIP.dir+"|"+TRIP.parada:"";window.addEventListener("cb-trip-updated",function(){var sig=TRIP.confirmed?TRIP.linea+"|"+TRIP.dir+"|"+TRIP.parada:"";if(sig&&sig!==lastSig){TRIP.progressIndex=Math.max(0,currentStops().indexOf(TRIP.parada));delete TRIP.completedAt;delete TRIP.completedLine;delete TRIP.completedStop;delete TRIP.completedFromStop;put("cb_trip",TRIP);notify("Viaje guardado",lineName(TRIP.linea)+" · "+TRIP.parada,"trip");lastSig=sig;}if(!sig)lastSig="";progressRender();renderStats();renderQuickTripStatus();});
