@@ -1090,6 +1090,30 @@ html,body{background-color:var(--bg)!important}
 }
 </style>
 
+
+<style id="cb-aviso-summary-theme-contrast-v1">
+/* Las tarjetas de resumen de Avisos deben usar la superficie del tema activo,
+   nunca el color del mapa (que puede ser oscuro incluso en temas claros). */
+#v-avisos .av-summary .av-stat{
+  background:var(--surface)!important;
+  color:var(--ink)!important;
+  border:1px solid var(--line)!important;
+  box-shadow:0 3px 12px rgba(20,35,55,.07);
+}
+#v-avisos .av-summary .av-stat b{
+  color:var(--ink)!important;
+  text-shadow:none!important;
+}
+#v-avisos .av-summary .av-stat small{
+  color:var(--muted)!important;
+  text-shadow:none!important;
+  opacity:1!important;
+}
+#v-avisos .av-summary .av-stat:nth-child(1){border-top:3px solid var(--warn)}
+#v-avisos .av-summary .av-stat:nth-child(2){border-top:3px solid var(--danger)}
+#v-avisos .av-summary .av-stat:nth-child(3){border-top:3px solid var(--ok)}
+#v-avisos .av- filter{color:var(--ink)}
+</style>
 </head>
 <body>
 
